@@ -1,0 +1,107 @@
+
+/* Desktop: 2 videos side by side */
+#work .video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+.video-card {
+    min-width: 0;
+}
+
+/* Keep video content within its wrapper */
+.video-card .video-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.video-card .video-wrapper iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Mobile: 1 video per row */
+@media (max-width: 600px) {
+    #work .video-grid {
+        grid-template-columns: 1fr !important;
+        gap: 28px;
+    }
+
+    #work .video-card {
+        width: 100%;
+    }
+
+    .video-card .card-info {
+        padding-bottom: 12px;
+        gap: 10px;
+    }
+
+    .video-card h2 {
+        font-size: 17px;
+    }
+
+    .video-card .card-info p {
+        font-size: 10px;
+        margin-top: 4px;
+    }
+
+    .video-card .video-tag {
+        display: inline-block;
+        font-size: 9px;
+        padding: 6px 9px;
+    }
+
+    .video-card .video-wrapper {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        height: auto;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .video-card .video-wrapper iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    .video-card .video-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .video-card .video-play {
+        width: 48px;
+        height: 48px;
+        font-size: 16px;
+    }
+
+    .video-card .video-soon {
+        bottom: 12px;
+        font-size: 9px;
+    }
+}
+/* Google Drive video player fix */
+#work .video-wrapper.is-playing {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9 !important;
+    height: auto;
+    overflow: hidden;
+}
+
+#work .video-wrapper.is-playing iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}

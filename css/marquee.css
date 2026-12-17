@@ -1,0 +1,13 @@
+/* MARQUEE COMPONENT STYLES — edit this file for this section. */
+
+#marquee-component { overflow-x: clip; }
+
+.marquee { overflow: hidden; border-block: 1px solid var(--line); background: #e6e5df; transform: rotate(-1deg) scale(1.02); }
+
+.marquee .marquee-track { display: flex; width: max-content; animation: marquee-scroll 64s linear infinite !important; }
+
+.marquee-track span { flex-shrink: 0; padding: 17px 0; color: #161616; font: 400 clamp(1.3rem,3vw,2.35rem)/1 Anton, Impact, sans-serif; letter-spacing: .03em; white-space: nowrap; }
+
+.marquee-track b { margin: 0 28px; font: 20px var(--body); }
+
+@keyframes marquee-scroll { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }

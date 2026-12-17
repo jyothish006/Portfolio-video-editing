@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    // YouTube rejects some embeds on Live Server's numeric loopback address.
+    if (location.origin === 'http://127.0.0.1:5500') {
+      const preview = new URL(location.href);
+      preview.hostname = 'localhost';
+      location.replace(preview.href);
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efeee9">
+  <meta name="description" content="Jyothish Kumar T V — Video editor and motion graphics creative. Selected edits, reels, brand films and visual stories.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jyothish Kumar T V — Video Editor &amp; Motion Graphics">
+  <meta property="og:description" content="Selected edits, reels, brand films and visual stories.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101010'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='20' text-anchor='middle' fill='%23efeee9'%3EJ%3C/text%3E%3C/svg%3E">
+  <title>Jyothish Kumar T V — Video Editor &amp; Motion Graphics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/progress.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/marquee.css">
+  <link rel="stylesheet" href="css/work.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/showreel.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/dialog.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <div id="progress-component"></div>
+  <div id="navbar-component"></div>
+  <main>
+    <div id="hero-component"></div>
+    <div id="marquee-component"></div>
+    <div id="work-component"></div>
+    <div id="about-component"></div>
+    <div id="showreel-component"></div>
+    <div id="contact-component"></div>
+  </main>
+  <div id="project-dialog-component"></div>
+
+  <script type="module" src="js/loader.js"></script>
+</body>
+</html>

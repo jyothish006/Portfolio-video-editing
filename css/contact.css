@@ -1,0 +1,72 @@
+/* CONTACT COMPONENT STYLES — edit this file for this section. */
+
+.canvas-footer { position: absolute; z-index: 8; color: rgba(16,16,16,.72); font: 9px/1.5 var(--mono); letter-spacing: .15em; text-transform: uppercase; }
+
+.canvas-footer { left: clamp(20px,3vw,52px); right: clamp(20px,3vw,52px); bottom: 24px; display: flex; justify-content: space-between; align-items: center; gap: 18px; font-size: 8px; }
+
+.canvas-footer span:last-child { display: inline-flex; align-items: center; gap: 10px; }
+
+.canvas-footer i { width: 25px; height: 1px; background: var(--ink); }
+
+section.contact-section { padding-bottom: var(--section-gap); }
+
+.contact-box {
+    position: relative;
+    padding: clamp(24px, 7vw, 86px);
+    color: var(--paper);
+    background: radial-gradient(ellipse 48% 100% at 100% 0%, #292926, transparent), var(--ink);
+}
+
+.contact-box .eyebrow { color: #bab9b1; }
+
+.contact-box .eyebrow::before { color: #bab9b1; }
+
+.contact-box h2 {
+    margin: 0;
+    font: 800 clamp(2.6rem, 10vw, 8.8rem)/.98 var(--display);
+    letter-spacing: -.055em;
+    text-transform: uppercase;
+}
+.contact-box h2 > span { display: block; }
+
+.contact-box h2 .hollow {
+    /* Paint over the internal stroke where the R's leg joins its bowl. */
+    color: var(--ink);
+    -webkit-text-stroke: 2px var(--paper);
+    paint-order: stroke fill;
+    letter-spacing: -.035em;
+}
+
+.contact-bottom { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-top: 46px; }
+
+.contact-bottom p { max-width: 355px; margin: 0; color: #aaa99f; font-size: 11px; line-height: 1.9; }
+
+.contact-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+
+.contact-actions .btn { color: var(--ink); background: var(--paper); border-color: var(--paper); }
+
+.contact-actions .btn:hover { color: var(--paper); background: transparent; }
+
+.contact-actions .btn-outline { color: var(--paper); background: transparent; border-color: rgba(255,255,255,.45); }
+
+.contact-actions .btn-outline:hover { color: var(--ink); background: var(--paper); }
+
+footer { padding: 22px 0 30px; color: #77766e; }
+
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+
+.footer-inner a:hover { color: var(--ink); }
+
+@media (max-width: 760px) {
+.canvas-footer { left: 19px; right: 19px; bottom: 18px; font-size: 7px; }
+.contact-bottom { align-items: flex-start; flex-direction: column; margin-top: 30px; }
+}
+
+@media (max-width: 520px) {
+.canvas-footer { font-size: 6px; letter-spacing: .08em; }
+.canvas-footer i { width: 13px; }
+.contact-actions { width: 100%; }
+.contact-actions .btn { flex: 1 1 auto; }
+}
+
+.contact-box a:focus-visible { outline-color: #fff; }

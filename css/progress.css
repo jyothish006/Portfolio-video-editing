@@ -1,0 +1,3 @@
+/* PROGRESS COMPONENT STYLES — edit this file for this section. */
+
+.progress { position: fixed; inset: 0 auto auto 0; z-index: 1000; width: 100%; height: 3px; transform: scaleX(0); transform-origin: left; background: var(--ink); }

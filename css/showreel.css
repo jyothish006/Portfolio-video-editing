@@ -1,0 +1,741 @@
+/* =========================================
+   SHOWREEL COMPONENT
+   ========================================= */
+
+.showreel .reel-caption {
+    position: absolute;
+    z-index: 4;
+    top: 8.7%;
+    right: 7%;
+    color: #282824;
+    font: 8px var(--mono);
+    letter-spacing: .13em;
+    transform: rotate(7deg);
+}
+
+
+/* =========================================
+   MAIN SHOWREEL
+   ========================================= */
+
+.showreel {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    min-height: 410px;
+
+    border: 1px solid var(--line);
+    background: #e6e5df;
+
+    overflow: hidden;
+
+    transform: scale(calc(.84 + .16 * var(--grow, 1)));
+
+    border-radius:
+        calc((1 - var(--grow, 1)) * 48px);
+}
+
+
+/* =========================================
+   SHOWREEL ART
+   ========================================= */
+
+.showreel-art {
+    position: relative;
+    display: block;
+
+    min-height: 360px;
+
+    overflow: hidden;
+
+    container-type: inline-size;
+
+    background:
+        radial-gradient(
+            ellipse at 69% 30%,
+            #a8a59b 0,
+            transparent 24%
+        ),
+        radial-gradient(
+            ellipse at 17% 88%,
+            #575750 0,
+            transparent 43%
+        ),
+        linear-gradient(
+            135deg,
+            #34342f,
+            #111 76%
+        );
+}
+
+.showreel-art::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(0, 0, 0, .32)
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 3px,
+            rgba(255, 255, 255, .045) 4px
+        );
+}
+
+.showreel-art::after {
+    content: "SHOWREEL";
+
+    position: absolute;
+
+    left: 14px;
+    top: 58px;
+
+    color: rgba(255, 255, 255, .11);
+
+    font:
+        800
+        clamp(5rem, 12vw, 10rem)/1
+        var(--display);
+
+    letter-spacing: -.1em;
+
+    white-space: nowrap;
+
+    translate:
+        calc(
+            var(--pan, 0) *
+            min(0px, 100cqw - 100% - 28px)
+        )
+        0;
+}
+
+
+/* =========================================
+   STAMP
+   ========================================= */
+
+.reel-stamp {
+    position: absolute;
+
+    top: 36px;
+    left: 20px;
+
+    z-index: 2;
+
+    padding: 7px 10px;
+
+    color: var(--paper);
+    background: var(--ink);
+
+    font: 8px var(--mono);
+
+    letter-spacing: .13em;
+}
+
+
+/* =========================================
+   PLAY BUTTON
+   ========================================= */
+
+.reel-play {
+    position: absolute;
+
+    z-index: 2;
+
+    left: 50%;
+    top: 50%;
+
+    width: 76px;
+    height: 76px;
+
+    display: grid;
+    place-items: center;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, .7);
+
+    border-radius: 50%;
+
+    color: white;
+
+    transform:
+        translate(-50%, -50%);
+
+    font-size: 22px;
+}
+
+.reel-play::after {
+    content: "";
+
+    position: absolute;
+
+    inset: -1px;
+
+    border: 1px solid #fff;
+
+    border-radius: 50%;
+
+    animation:
+        ring 2s ease-out infinite;
+}
+
+a.reel-play {
+    transition:
+        background .25s,
+        color .25s;
+}
+
+a.reel-play:hover,
+a.reel-play:focus-visible {
+    color: #111;
+    background: #fff;
+}
+
+.showreel-art a:focus-visible {
+    outline-color: #fff;
+}
+
+
+/* =========================================
+   CONTENT
+   ========================================= */
+
+.showreel-content {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+    padding:
+        clamp(28px, 5vw, 65px);
+
+    min-width: 0;
+}
+
+.showreel-content h2 {
+    max-width: 450px;
+
+    margin:
+        0 0 17px;
+
+    font:
+        800
+        clamp(2.7rem, 5vw, 5rem)/.9
+        var(--display);
+
+    letter-spacing: -.09em;
+
+    text-transform: uppercase;
+}
+
+.showreel-content p:not(.eyebrow) {
+    max-width: 390px;
+
+    margin:
+        0 0 24px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   SCAN
+   ========================================= */
+
+.showreel-art .scan {
+    position: absolute;
+
+    z-index: 1;
+
+    top: 0;
+    bottom: 0;
+
+    width: 2px;
+
+    background:
+        rgba(255, 255, 255, .55);
+
+    box-shadow:
+        0 0 24px 4px
+        rgba(255, 255, 255, .25);
+
+    animation:
+        scan 5s linear infinite;
+}
+
+
+/* =========================================
+   FILM STRIPS
+   ========================================= */
+
+.strip {
+    position: absolute;
+
+    z-index: 1;
+
+    left: 0;
+    right: 0;
+
+    height: 22px;
+
+    background: #0a0a0a;
+}
+
+.strip::before {
+    content: "";
+
+    position: absolute;
+
+    top: 6px;
+    bottom: 6px;
+
+    left: -48px;
+    right: 0;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #77766e 0 12px,
+            transparent 12px 24px
+        );
+
+    animation:
+        film-run 1.4s linear infinite;
+}
+
+.strip.top {
+    top: 0;
+}
+
+.strip.bottom {
+    bottom: 0;
+}
+
+.strip.bottom::before {
+    animation-direction: reverse;
+}
+
+
+/* =========================================
+   EQUALIZER
+   ========================================= */
+
+.eq i {
+    flex: 1;
+
+    height: 100%;
+
+    background:
+        rgba(255, 255, 255, .55);
+
+    transform-origin: bottom;
+
+    animation:
+        eq-bounce
+        .65s
+        ease-in-out
+        infinite
+        alternate;
+
+    animation-delay:
+        calc(var(--n) * -137ms);
+}
+
+.eq i:nth-child(3n) {
+    animation-duration: .9s;
+}
+
+.eq i:nth-child(4n) {
+    animation-duration: .48s;
+}
+
+.showreel:hover .eq i {
+    background: #fff;
+}
+
+
+/* =========================================
+   VIDEO
+   ========================================= */
+
+.showreel-art.showreel-video {
+    position: relative;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background: #080808;
+}
+
+
+/* Remove artwork overlays from video */
+
+.showreel-art.showreel-video::before,
+.showreel-art.showreel-video::after {
+    content: none;
+    display: none;
+}
+
+
+/* =========================================
+   THUMBNAIL
+   ========================================= */
+
+.showreel-thumbnail {
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+
+    border: 0;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    background: #080808;
+}
+
+.showreel-thumbnail img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform
+        .7s
+        cubic-bezier(.2, .7, .2, 1),
+        filter .4s ease;
+}
+
+.showreel-thumbnail:hover img {
+    transform: scale(1.045);
+
+    filter: brightness(.78);
+}
+
+
+/* =========================================
+   THUMBNAIL PLAY BUTTON
+   ========================================= */
+
+.showreel-thumb-play {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 76px;
+    height: 76px;
+
+    padding-left: 5px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, .75);
+
+    border-radius: 50%;
+
+    color: #111;
+
+    background:
+        var(--accent, #c6ff4a);
+
+    font-size: 22px;
+
+    transform:
+        translate(-50%, -50%);
+
+    transition:
+        transform .3s ease,
+        background .3s ease;
+}
+
+.showreel-thumbnail:hover
+.showreel-thumb-play {
+    transform:
+        translate(-50%, -50%)
+        scale(1.12);
+}
+
+
+/* =========================================
+   YOUTUBE IFRAME
+   ========================================= */
+
+.showreel-art.showreel-video iframe {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    border: 0;
+}
+
+
+/* =========================================
+   DESKTOP
+   ========================================= */
+
+@media (min-width: 761px) {
+
+    .showreel .reel-caption {
+        top: 17%;
+        right: 10%;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+   IMPORTANT:
+   NO TRANSFORM / SCALE ON IFRAME PARENTS
+   ========================================= */
+
+@media (max-width: 760px) {
+
+    .showreel .reel-caption {
+        top: 10%;
+        right: 3%;
+
+        font-size: 6px;
+    }
+
+
+    /*
+       CRITICAL FIX
+
+       The desktop scroll animation scales
+       this element.
+
+       Do NOT allow that transform on mobile.
+    */
+
+    .showreel {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        grid-template-rows:
+            auto auto;
+
+        width: 100%;
+
+        min-width: 0;
+        min-height: 0;
+
+        transform: none !important;
+
+        scale: none !important;
+
+        translate: none !important;
+
+        border-radius: 0;
+    }
+
+
+    /*
+       Normal artwork
+    */
+
+    .showreel-art {
+        min-height: 270px;
+    }
+
+
+    /*
+       VIDEO CONTAINER
+    */
+
+    .showreel-art.showreel-video {
+
+        position: relative;
+
+        width: 100%;
+
+        height: auto;
+
+        min-width: 0;
+        min-height: 0;
+
+        aspect-ratio: 16 / 9;
+
+        align-self: start;
+
+        overflow: hidden;
+
+        background: #000;
+
+
+        /*
+           Remove container query containment
+           while video is embedded.
+        */
+
+        container-type: normal !important;
+
+
+        /*
+           Critical iframe rendering fix
+        */
+
+        transform: none !important;
+
+        scale: none !important;
+
+        translate: none !important;
+    }
+
+
+    /*
+       THUMBNAIL
+    */
+
+    .showreel-thumbnail {
+
+        position: absolute;
+
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+    }
+
+
+    /*
+       IFRAME
+    */
+
+    /* Overflow clipping can truncate a scaled cross-origin frame in mobile previews. */
+    .showreel:has(.showreel-video iframe),
+    .showreel-art.showreel-video:has(iframe) {
+        overflow: visible;
+        clip-path: inset(0);
+    }
+
+    .showreel-art.showreel-video iframe {
+        width: var(--player-size, 100%);
+        height: var(--player-size, 100%);
+    }
+
+
+    /*
+       PLAY BUTTON
+    */
+
+    .showreel-thumb-play {
+
+        width: 60px;
+
+        height: 60px;
+
+        font-size: 18px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 520px) {
+
+    .showreel .reel-caption {
+        display: none;
+    }
+
+    .showreel-content {
+        padding: 27px;
+    }
+
+}
+
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+
+@keyframes scan {
+
+    from {
+        left: -2%;
+    }
+
+    to {
+        left: 102%;
+    }
+
+}
+
+@keyframes ring {
+
+    from {
+        opacity: .8;
+        scale: 1;
+    }
+
+    to {
+        opacity: 0;
+        scale: 1.8;
+    }
+
+}
+
+@keyframes film-run {
+
+    to {
+        translate: 48px 0;
+    }
+
+}
+
+@keyframes eq-bounce {
+
+    from {
+        transform: scaleY(.12);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+
+}
